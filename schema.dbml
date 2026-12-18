@@ -1,0 +1,36 @@
+Table Customers {
+  customer_id int [pk, increment]
+  full_name varchar(100) [not null]
+  email varchar(100)
+  address varchar(255)
+}
+
+Table Stores {
+  store_id int [pk, increment]
+  store_name varchar(100) [not null]
+  street_address varchar(255) [not null]
+  city varchar(50) [not null]
+}
+
+Table Menu_Items {
+  item_id int [pk, increment]
+  item_name varchar(100) [not null]
+  category varchar(50)
+  price decimal(6,2) [not null]
+}
+
+Table Orders {
+  order_id int [pk, increment]
+  customer_id int [not null, ref: > Customers.customer_id]
+  store_id int [not null, ref: > Stores.store_id]
+  order_date datetime [not null]
+  total_amount decimal(8,2) [not null]
+}
+
+Table Order_Item {
+   order_item_id int [pk, increment]
+   order_id int [not null, ref: > Orders.order_id]
+   item_id int [not null, ref: > Menu_Items.item_id]
+   quantity int [not null]
+   subtotal decimal(8,2) [not null]
+}
